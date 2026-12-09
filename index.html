@@ -523,18 +523,12 @@
         }
 
         .terminal {
-            width: 100%;
-            margin: 0 auto 28px;
-            padding: 18px 22px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 14px;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            background: var(--surface);
-            box-shadow: 0 9px 28px var(--shadow);
-            color: var(--ink);
-            font: 700 1.1rem Calibri, Arial, sans-serif;
+            gap: 7px;
+            margin-bottom: 22px;
+            color: var(--muted);
+            font: 700 1rem Calibri, Arial, sans-serif;
         }
 
         .terminal-prompt {
@@ -543,18 +537,19 @@
         }
 
         .terminal input {
-            min-width: 0;
-            flex: 1;
+            width: 190px;
             border: 0;
+            border-bottom: 1px solid var(--line);
+            border-radius: 0;
+            padding: 3px 0;
             outline: 0;
             background: transparent;
             color: var(--ink);
-            font: 700 1.1rem Calibri, Arial, sans-serif;
+            font: 700 1rem Calibri, Arial, sans-serif;
         }
 
-        @media(max-width:760px) {
-            .terminal { align-items: flex-start; flex-direction: column; gap: 6px; }
-            .terminal input { width: 100%; }
+        .terminal input:focus {
+            border-bottom-color: var(--accent);
         }
 
         @media(max-width:760px) {
@@ -632,6 +627,10 @@
         <section class="page active" id="home" aria-labelledby="home-title">
             <div class="hero">
                 <div>
+                    <div class="terminal" aria-label="Terminal command">
+                        <span class="terminal-prompt">gayatri@portfolio:~$</span>
+                        <input type="text" aria-label="Terminal input" value="sudo install curiosity" spellcheck="false">
+                    </div>
                     <h1 id="home-title">Learning how systems work.<br><span>Building how they stay safe.</span></h1>
                     <p class="lead">I'm Gayatri Giri, an IT student exploring cybersecurity, Linux, networking, and
                         practical security tools. I learn by building, experimenting in authorised labs, and documenting
@@ -642,10 +641,7 @@
                     </div>
                 </div>
             </div>
-            <section class="terminal" aria-label="Terminal command">
-                <span class="terminal-prompt">gayatri@portfolio:~$</span>
-                <input type="text" aria-label="Terminal input" value="sudo install curiosity" spellcheck="false">
-            </section>
+
         </section>
 
         <section class="page" id="projects" aria-labelledby="projects-title">
