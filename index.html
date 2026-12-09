@@ -69,16 +69,29 @@
             }
 
             ::view-transition-new(root) {
-                animation: theme-circle-expand .8s cubic-bezier(.22, 1, .36, 1) both;
+                animation: theme-circle-expand-down .85s cubic-bezier(.22, 1, .36, 1) both;
                 z-index: 2;
             }
 
-            @keyframes theme-circle-expand {
+            :root[data-theme="light"]::view-transition-new(root) {
+                animation-name: theme-circle-expand-up;
+            }
+
+            @keyframes theme-circle-expand-down {
                 from {
-                    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+                    clip-path: circle(0 at var(--theme-x, 50%) 0%);
                 }
                 to {
-                    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 50%));
+                    clip-path: circle(150vmax at var(--theme-x, 50%) 0%);
+                }
+            }
+
+            @keyframes theme-circle-expand-up {
+                from {
+                    clip-path: circle(0 at var(--theme-x, 50%) 100%);
+                }
+                to {
+                    clip-path: circle(150vmax at var(--theme-x, 50%) 100%);
                 }
             }
         }
