@@ -25,6 +25,7 @@
 
         * {
             font-family: Calibri, Arial, sans-serif !important;
+            font-weight: 600 !important;
             box-sizing: border-box;
             margin: 0;
             padding: 0
@@ -32,6 +33,7 @@
 
         body {
             min-height: 100vh;
+            font-weight: 600;
             background: radial-gradient(ellipse at 8% 5%, rgba(161, 94, 125, .10), transparent 32rem), radial-gradient(ellipse at 90% 80%, rgba(155, 130, 177, .10), transparent 30rem), var(--bg);
             color: var(--ink);
             font: 17px/1.65 var(--sans)
@@ -86,6 +88,7 @@
         }
 
         .navlinks a{
+            font-weight:700 !important;
             padding: 9px 13px;
             border-radius: 999px;
             text-decoration: none;
@@ -124,7 +127,7 @@
         }
 
         .eyebrow{
-            font-size:1rem; font-weight:600;
+            font-size:1.05rem; font-weight:700;
             color: var(--lilac);
             letter-spacing: .12em;
             text-transform: uppercase;
@@ -141,13 +144,17 @@
         }
 
         .prompt {
-            font: .9rem var(--mono);
+            font: 600 1.05rem var(--mono);
             color: var(--muted);
             margin-bottom: 24px
         }
 
         .prompt b {
             color: var(--accent)
+        }
+
+        h1, h2, h3 {
+            font-weight: 800 !important;
         }
 
         h1 {
@@ -188,6 +195,7 @@
         }
 
         .btn{
+            font-weight:700 !important;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -270,6 +278,7 @@
 
         .tag{
             font-size:1rem;
+            font-weight:700 !important;
             color: var(--lilac);
             background: #eee8f0;
             border: 1px solid #d8cddd;
@@ -296,6 +305,7 @@
         }
 
         .textlink{
+            font-weight:700 !important;
             font-size:1rem;
             color: var(--accent);
             text-decoration: none
@@ -334,7 +344,9 @@
         }
 
         .game-screen small {
-            color: #bbaac7
+            color: #bbaac7;
+            font-size: 1rem;
+            font-weight: 700 !important;
         }
 
         .split {
@@ -375,7 +387,8 @@
         }
 
         .chips span {
-            font: .8rem var(--mono);
+            font-weight:700 !important;
+            font: 600 1rem var(--mono);
             padding: 8px 11px;
             border: 1px solid #d5cbd7;
             border-radius: 999px;
@@ -418,7 +431,7 @@
 
             .navlinks a{
                 padding: 8px 10px;
-                font-size: .78rem
+                font-size: 1rem
             }
 
             .page {
