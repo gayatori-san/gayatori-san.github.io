@@ -536,21 +536,11 @@
             white-space: nowrap;
         }
 
-        .terminal input {
-            width: 190px;
-            border: 0;
-            border-bottom: 1px solid var(--line);
-            border-radius: 0;
-            padding: 3px 0;
-            outline: 0;
-            background: transparent;
+        .terminal-command {
             color: var(--ink);
             font: 700 1rem Calibri, Arial, sans-serif;
         }
 
-        .terminal input:focus {
-            border-bottom: 0;
-        }
 
         @media(max-width:760px) {
             .nav {
@@ -629,7 +619,7 @@
                 <div>
                     <div class="terminal" aria-label="Terminal command">
                         <span class="terminal-prompt">gayatri@portfolio:~$</span>
-                        <input type="text" aria-label="Terminal input" value="sudo install curiosity" spellcheck="false">
+                        <span class="terminal-command">sudo install curiosity</span>
                     </div>
                     <h1 id="home-title">Learning how systems work.<br><span>Building how they stay safe.</span></h1>
                     <p class="lead">I'm Gayatri Giri, an IT student exploring cybersecurity, Linux, networking, and
