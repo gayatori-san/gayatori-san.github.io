@@ -24,6 +24,14 @@
             --featured-bg: linear-gradient(120deg, #f3e9ee, #efedf1 65%, #e8e2ec);
             --chip-bg: #eeebef;
             --chip-ink: #655a68;
+            --tag-bg: #eee8f0;
+            --tag-border: #d8cddd;
+            --chip-border: #d5cbd7;
+            --hover-border: #d5a9bd;
+            --feature-border: #c9a8b8;
+            --shadow: rgba(65, 62, 72, .055);
+            --shadow-hover: rgba(65, 62, 72, .11);
+            --selection: #ead1dc;
             --mono: Calibri, Arial, sans-serif;
             --sans: Calibri, Arial, sans-serif
         }
@@ -44,6 +52,41 @@
             --featured-bg: linear-gradient(120deg, #392b3a, #292532 65%, #30283a);
             --chip-bg: #302b38;
             --chip-ink: #e0d5e8;
+            --tag-bg: #393142;
+            --tag-border: #594963;
+            --chip-border: #51465c;
+            --hover-border: #b77e9c;
+            --feature-border: #76516c;
+            --shadow: rgba(0, 0, 0, .22);
+            --shadow-hover: rgba(0, 0, 0, .34);
+            --selection: #65445b;
+        }
+
+        @supports (view-transition-name: root) {
+            ::view-transition-old(root) {
+                animation: none;
+                z-index: 1;
+            }
+
+            ::view-transition-new(root) {
+                animation: theme-circle-expand .8s cubic-bezier(.22, 1, .36, 1) both;
+                z-index: 2;
+            }
+
+            @keyframes theme-circle-expand {
+                from {
+                    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+                }
+                to {
+                    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 50%));
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            ::view-transition-new(root) {
+                animation: none !important;
+            }
         }
 
         * {
@@ -67,7 +110,7 @@
         }
 
         ::selection {
-            background: #ead1dc
+            background: var(--selection)
         }
 
         .shell {
@@ -285,7 +328,7 @@
             border: 1px solid var(--line);
             border-radius: 22px;
             padding: 25px;
-            box-shadow: 0 9px 28px rgba(65, 62, 72, .055)
+            box-shadow: 0 9px 28px var(--shadow)
         }
 
         .card {
@@ -297,15 +340,15 @@
 
         .card:hover {
             transform: translateY(-4px);
-            border-color: #d5a9bd;
-            box-shadow: 0 17px 38px rgba(65, 62, 72, .11)
+            border-color: var(--hover-border);
+            box-shadow: 0 17px 38px var(--shadow-hover)
         }
 
         .card.featured {
             grid-column: 1/-1;
             min-height: 300px;
             background: var(--featured-bg);
-            border-color: #c9a8b8
+            border-color: var(--feature-border)
         }
 
         .card-top {
@@ -320,8 +363,8 @@
             font-size:1rem;
             font-weight:700 !important;
             color: var(--lilac);
-            background: #eee8f0;
-            border: 1px solid #d8cddd;
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
             border-radius: 999px;
             padding: 5px 10px
         }
@@ -430,7 +473,7 @@
             font-weight:700 !important;
             font: 600 1rem var(--mono);
             padding: 8px 11px;
-            border: 1px solid #d5cbd7;
+            border: 1px solid var(--chip-border);
             border-radius: 999px;
             background: var(--chip-bg);
             color: var(--chip-ink)
@@ -810,7 +853,23 @@
             applyTheme(savedTheme);
 
             themeToggle.addEventListener('click', () => {
-                applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+                const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                const bounds = themeToggle.getBoundingClientRect();
+                const x = bounds.left + bounds.width / 2;
+                const y = bounds.top + bounds.height / 2;
+                document.documentElement.style.setProperty('--theme-x', x + 'px');
+                document.documentElement.style.setProperty('--theme-y', y + 'px');
+
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    applyTheme(nextTheme);
+                    return;
+                }
+
+                if (document.startViewTransition) {
+                    document.startViewTransition(() => applyTheme(nextTheme));
+                } else {
+                    applyTheme(nextTheme);
+                }
             });
 
             function showPage(name) {
