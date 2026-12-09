@@ -523,7 +523,7 @@
         }
 
         .terminal {
-            width: min(1180px, 92vw);
+            width: 100%;
             margin: 0 auto 28px;
             padding: 18px 22px;
             display: flex;
@@ -642,6 +642,10 @@
                     </div>
                 </div>
             </div>
+            <section class="terminal" aria-label="Terminal command">
+                <span class="terminal-prompt">gayatri@portfolio:~$</span>
+                <input type="text" aria-label="Terminal input" value="sudo install curiosity" spellcheck="false">
+            </section>
         </section>
 
         <section class="page" id="projects" aria-labelledby="projects-title">
@@ -882,10 +886,7 @@
         </section>
     </main>
 
-    <section class="terminal" aria-label="Terminal command">
-        <span class="terminal-prompt">gayatri@portfolio:~$</span>
-        <input type="text" aria-label="Terminal input" value="sudo install curiosity" spellcheck="false">
-    </section>
+
 
     <script>
         (function () {
