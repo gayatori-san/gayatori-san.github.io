@@ -522,12 +522,39 @@
             margin-top: 30px
         }
 
-        .footer{
-            border-top: 1px solid var(--line);
-            padding: 22px 0;
-            text-align: center;
-            color: var(--muted);
-            font-size:1rem;
+        .terminal {
+            width: min(1180px, 92vw);
+            margin: 0 auto 28px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 0 9px 28px var(--shadow);
+            color: var(--ink);
+            font: 700 1.1rem Calibri, Arial, sans-serif;
+        }
+
+        .terminal-prompt {
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .terminal input {
+            min-width: 0;
+            flex: 1;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font: 700 1.1rem Calibri, Arial, sans-serif;
+        }
+
+        @media(max-width:760px) {
+            .terminal { align-items: flex-start; flex-direction: column; gap: 6px; }
+            .terminal input { width: 100%; }
         }
 
         @media(max-width:760px) {
@@ -855,9 +882,10 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="shell">Built with curiosity · Gayatri Giri</div>
-    </footer>
+    <section class="terminal" aria-label="Terminal command">
+        <span class="terminal-prompt">gayatri@portfolio:~$</span>
+        <input type="text" aria-label="Terminal input" value="sudo install curiosity" spellcheck="false">
+    </section>
 
     <script>
         (function () {
