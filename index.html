@@ -19,8 +19,31 @@
             --accent: #A15E7D;
             --accent-soft: #ead9e1;
             --lilac: #9b82b1;
+            --topbar-bg: rgba(229, 229, 232, .94);
+            --card-bg: linear-gradient(145deg, #f2f1f3, #e9e7ea);
+            --featured-bg: linear-gradient(120deg, #f3e9ee, #efedf1 65%, #e8e2ec);
+            --chip-bg: #eeebef;
+            --chip-ink: #655a68;
             --mono: Calibri, Arial, sans-serif;
             --sans: Calibri, Arial, sans-serif
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #17151d;
+            --surface: #24212c;
+            --surface2: #2d2937;
+            --line: #494252;
+            --ink: #f2edf5;
+            --muted: #c0b7c9;
+            --accent: #e3a4c1;
+            --accent-soft: #3d2c3a;
+            --lilac: #c5a8df;
+            --topbar-bg: rgba(23, 21, 29, .94);
+            --card-bg: linear-gradient(145deg, #282431, #211e29);
+            --featured-bg: linear-gradient(120deg, #392b3a, #292532 65%, #30283a);
+            --chip-bg: #302b38;
+            --chip-ink: #e0d5e8;
         }
 
         * {
@@ -56,7 +79,7 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            background: rgba(229, 229, 232, .94);
+            background: var(--topbar-bg);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--line)
         }
@@ -101,6 +124,23 @@
         .navlinks a.active {
             background: var(--accent-soft);
             color: var(--accent)
+        }
+
+        .theme-toggle {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 700 !important;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
         }
 
         .page {
@@ -241,7 +281,7 @@
 
         .card,
         .panel {
-            background: linear-gradient(145deg, #f2f1f3, #e9e7ea);
+            background: var(--card-bg);
             border: 1px solid var(--line);
             border-radius: 22px;
             padding: 25px;
@@ -264,7 +304,7 @@
         .card.featured {
             grid-column: 1/-1;
             min-height: 300px;
-            background: linear-gradient(120deg, #f3e9ee, #efedf1 65%, #e8e2ec);
+            background: var(--featured-bg);
             border-color: #c9a8b8
         }
 
@@ -392,8 +432,8 @@
             padding: 8px 11px;
             border: 1px solid #d5cbd7;
             border-radius: 999px;
-            background: #eeebef;
-            color: #655a68
+            background: var(--chip-bg);
+            color: var(--chip-ink)
         }
 
         .note {
@@ -426,7 +466,8 @@
             }
 
             .navlinks {
-                gap: 3px
+                gap: 8px;
+                align-items: center
             }
 
             .navlinks a{
@@ -484,6 +525,7 @@
                 <a href="#projects" data-route="projects">Projects</a>
                 <a href="#practice" data-route="practice">Practice</a>
                 <a href="#about" data-route="about">About & contact</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark theme</button>
             </div>
         </nav>
     </div>
@@ -531,8 +573,6 @@
                             <div class="card-links">
                                 <a class="btn primary" href="https://cyquest.vercel.app/" target="_blank"
                                     rel="noreferrer">Enter CYQUEST ↗</a>
-                                <a class="textlink" href="https://github.com/gayatori-san/cyquest-" target="_blank"
-                                    rel="noreferrer">Repository ↗</a>
                             </div>
                         </div>
                         <div class="game-screen">
@@ -753,6 +793,25 @@
         (function () {
             const pages = [...document.querySelectorAll('.page')];
             const links = [...document.querySelectorAll('[data-route]')];
+            const themeToggle = document.getElementById('theme-toggle');
+
+            function applyTheme(theme) {
+                const dark = theme === 'dark';
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+                themeToggle.textContent = dark ? '☀️ Light theme' : '🌙 Dark theme';
+                themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+                themeToggle.setAttribute('aria-pressed', String(dark));
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#17151d' : '#e5e5e8');
+                try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (_) {}
+            }
+
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('portfolio-theme') || 'light'; } catch (_) {}
+            applyTheme(savedTheme);
+
+            themeToggle.addEventListener('click', () => {
+                applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+            });
 
             function showPage(name) {
                 const valid = pages.some(p => p.id === name);
