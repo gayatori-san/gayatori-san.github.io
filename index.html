@@ -77,21 +77,23 @@
                 animation-name: theme-circle-expand-up;
             }
 
+            /* Dark theme: reveal diagonally from the upper-left to the lower-right. */
             @keyframes theme-circle-expand-down {
                 from {
-                    clip-path: circle(0 at var(--theme-x, 50%) 0%);
+                    clip-path: circle(0 at 0% 0%);
                 }
                 to {
-                    clip-path: circle(150vmax at var(--theme-x, 50%) 0%);
+                    clip-path: circle(150vmax at 0% 0%);
                 }
             }
 
+            /* Light theme: reveal diagonally from the lower-right to the upper-left. */
             @keyframes theme-circle-expand-up {
                 from {
-                    clip-path: circle(0 at var(--theme-x, 50%) 100%);
+                    clip-path: circle(0 at 100% 100%);
                 }
                 to {
-                    clip-path: circle(150vmax at var(--theme-x, 50%) 100%);
+                    clip-path: circle(150vmax at 100% 100%);
                 }
             }
         }
@@ -867,12 +869,6 @@
 
             themeToggle.addEventListener('click', () => {
                 const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-                const bounds = themeToggle.getBoundingClientRect();
-                const x = bounds.left + bounds.width / 2;
-                const y = bounds.top + bounds.height / 2;
-                document.documentElement.style.setProperty('--theme-x', x + 'px');
-                document.documentElement.style.setProperty('--theme-y', y + 'px');
-
                 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     applyTheme(nextTheme);
                     return;
